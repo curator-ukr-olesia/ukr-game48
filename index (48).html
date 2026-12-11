@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Різдвяна мандрівка зі Святим Миколаєм · Числівник</title>
+<meta name="claude:search" content="Інтерактивна різдвяна гра-квест з української мови на тему «Числівник»: 16 станцій-ялинкових кульок з теорією й таблицями та понад 90 вправами — розряди, будова, збірні числівники, відмінювання, узгодження з іменниками, позначення часу й дат, тренажери НМТ. За кожну станцію Святий Миколай дарує подарунок, наприкінці — диплом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: святкова, тепла, дитячо-захоплива, але по-шкільному чітка
+   IDEA: різдвяна ялинка-мапа — кожна станція це скляна кулька, що відкриває подарунок
+   PICTURE: нічне зимове село зі зіркою та Святим Миколаєм із мішком
+   COLOUR+TYPE: смарагдова хвоя, різдвяний червоний, золото, сніг; Lobster + Nunito
+   LAYOUT: сцена-герой, мішечок подарунків, 5 розділів-гірлянд з кульками, модальні станції, диплом */
+:root{color-scheme:light dark;--bg:light-dark(#fff7ec,#0a261d);--card:light-dark(#ffffff,#123628);--ink:light-dark(#1b2420,#fbf5ea);--mute:light-dark(#5b6660,#b9c9bf);--red:#c8102e;--red2:light-dark(#a50d25,#ff5a6e);--gold:#f5c542;--pine:#0f5a3f;--line:light-dark(#ecdcc4,#24503f);--ok:#1f9d55;--bad:#d93a3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lobster",cursive;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(#071633,#16376b 75%,#2e5c94);color:#fff}
+.scene{position:relative;height:clamp(250px,44vh,420px)}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .ttl{position:relative;z-index:2;text-align:center;padding:clamp(22px,4vw,44px) 16px clamp(8px,3vw,40px);max-width:900px;margin:0 auto}
+.hero h1{font-size:clamp(34px,5.4vw,58px);color:#fff;text-shadow:0 3px 0 #8a0b1f,0 8px 30px rgba(0,0,0,.45)}
+.hero p{margin:.6em auto 0;max-width:620px;font-size:clamp(15px,1.7vw,18px);color:#eaf2ff}
+.bubble{position:absolute;z-index:3;left:max(4vw,12px);bottom:clamp(20px,5vh,48px);max-width:min(330px,56vw);background:#fffdf7;color:#2a1a10;border-radius:18px;padding:12px 16px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.bubble b{color:var(--red)}
+.bubble::after{content:"";position:absolute;right:-12px;bottom:22px;border:8px solid transparent;border-left:14px solid #fffdf7}
+@media(max-width:600px){.scene{height:auto;padding-top:250px;background:linear-gradient(transparent 249px,#cfe0f3 249px)}.scene>svg{height:250px;bottom:auto}.bubble{position:relative;left:auto;bottom:auto;max-width:none;margin:0 14px 18px;font-size:15px}.bubble::after{right:auto;left:50%;bottom:auto;top:-20px;border:10px solid transparent;border-bottom:12px solid #fffdf7}}
+</style>
+<header class="hero" aria-label="Зимова ніч зі Святим Миколаєм">
+  <canvas id="snow"></canvas>
+  <div class="ttl">
+    <h1>Різдвяна мандрівка зі Святим Миколаєм · Числівник</h1>
+    <p>Українська мова: розряди, відмінювання, узгодження з іменниками, час і дати. 16 станцій, 103 завдань, 16 подарунків.</p>
+  </div>
+  <div class="scene">
+  <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071633"/><stop offset=".6" stop-color="#16376b"/><stop offset="1" stop-color="#2e5c94"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset=".25" stop-color="#ffd76a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe0f3"/></linearGradient>
+      <linearGradient id="robe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f0c22"/><stop offset=".5" stop-color="#d0162f"/><stop offset="1" stop-color="#8f0c22"/></linearGradient>
+      <g id="fir"><path d="M0 -70 L22 -30 L12 -30 L30 0 L-30 0 L-12 -30 L-22 -30Z" fill="#0f5a3f"/><path d="M0 -70 L22 -30 L12 -30 L30 0 L0 0Z" fill="#0a4430"/><rect x="-4" y="0" width="8" height="10" fill="#4a2b17"/><path d="M-14 -34 Q0 -40 14 -34" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/></g>
+      <g id="hut"><rect x="-40" y="-40" width="80" height="44" fill="#f2e3c9"/><rect x="0" y="-40" width="40" height="44" fill="#ddc8a6"/><path d="M-52 -38 L0 -82 L52 -38Z" fill="#fff"/><path d="M0 -82 L52 -38 L0 -38Z" fill="#dde9f6"/><rect x="-26" y="-28" width="18" height="16" fill="#ffcf4a"/><rect x="10" y="-28" width="18" height="16" fill="#ffb938"/><rect x="-3" y="-12" width="12" height="16" fill="#7a4a26"/></g>
+      <circle id="st" r="1.6" fill="#fff"/>
+    </defs>
+        <g opacity=".9"><use href="#st" x="80" y="60"/><use href="#st" x="190" y="130"/><use href="#st" x="300" y="40"/><use href="#st" x="430" y="110"/><use href="#st" x="520" y="30"/><use href="#st" x="680" y="70"/><use href="#st" x="760" y="150"/><use href="#st" x="880" y="40"/><use href="#st" x="990" y="120"/><use href="#st" x="1110" y="60"/><use href="#st" x="40" y="190"/><use href="#st" x="1160" y="200"/><use href="#st" x="620" y="180"/><use href="#st" x="350" y="200"/></g>
+    <g transform="translate(0 130)"><circle cx="1020" cy="90" r="85" fill="url(#glow)"/>
+    <path d="M1020 40 L1030 80 L1070 90 L1030 100 L1020 140 L1010 100 L970 90 L1010 80Z" fill="#fff3b0"/>
+    <path d="M1020 62 L1025 85 L1048 90 L1025 95 L1020 118 L1015 95 L992 90 L1015 85Z" fill="#fff"/></g>
+    <path d="M0 330 Q200 270 420 320 T820 300 T1200 310 V460 H0Z" fill="#b8cfe8"/>
+    <g><use href="#fir" x="90" y="318"/><use href="#fir" x="150" y="306" transform="scale(1)"/><use href="#fir" x="980" y="312"/><use href="#fir" x="1050" y="300"/><use href="#fir" x="1130" y="312"/></g>
+    <use href="#hut" x="300" y="318"/><use href="#hut" x="440" y="326"/><use href="#hut" x="880" y="314"/>
+    <path d="M0 380 Q300 340 600 372 T1200 360 V460 H0Z" fill="url(#hill)"/>
+    <!-- Святий Миколай -->
+    <g transform="translate(700 420)">
+      <ellipse cx="0" cy="6" rx="110" ry="14" fill="#9db7d6" opacity=".6"/>
+      <line x1="-70" y1="4" x2="-70" y2="-250" stroke="#d9a520" stroke-width="9" stroke-linecap="round"/>
+      <path d="M-70 -250 q0 -34 28 -34 q26 0 26 24 q0 18 -18 18" fill="none" stroke="#f5c542" stroke-width="9" stroke-linecap="round"/>
+      <path d="M-58 0 L-40 -170 Q0 -196 40 -170 L62 0Z" fill="url(#robe)"/>
+      <path d="M-8 -175 L-12 0 L12 0 L8 -175Z" fill="#f5c542"/>
+      <path d="M-58 0 L62 0 L60 -12 L-56 -12Z" fill="#f5c542"/>
+      <path d="M-46 -150 Q-80 -110 -66 -78" stroke="#a50d25" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <circle cx="-68" cy="-80" r="11" fill="#f3d2b5"/>
+      <path d="M44 -150 Q86 -126 96 -92" stroke="#a50d25" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <path d="M70 -110 Q130 -150 150 -60 Q160 0 100 2 Q48 0 56 -60 Q60 -100 70 -110Z" fill="#8b5a2b"/>
+      <path d="M70 -110 Q100 -126 118 -112" stroke="#6b4320" stroke-width="6" fill="none"/>
+      <rect x="84" y="-142" width="26" height="24" rx="3" fill="#c8102e"/><rect x="94" y="-142" width="6" height="24" fill="#f5c542"/>
+      <rect x="112" y="-136" width="20" height="20" rx="3" fill="#1f8a5c"/><rect x="120" y="-136" width="4" height="20" fill="#fff"/>
+      <circle cx="0" cy="-205" r="26" fill="#f3d2b5"/>
+      <path d="M-28 -206 Q-30 -150 0 -132 Q30 -150 28 -206 Q14 -190 0 -192 Q-14 -190 -28 -206Z" fill="#fff"/>
+      <path d="M-12 -196 Q0 -188 12 -196" stroke="#e6e6e6" stroke-width="5" fill="none"/>
+      <circle cx="-9" cy="-210" r="2.6" fill="#2a1a10"/><circle cx="9" cy="-210" r="2.6" fill="#2a1a10"/>
+      <path d="M-24 -226 Q0 -300 24 -226Z" fill="#f5c542"/><path d="M0 -290 L0 -230" stroke="#c8102e" stroke-width="5"/><path d="M-11 -262 L11 -262" stroke="#c8102e" stroke-width="5"/>
+    </g>
+  </svg>
+  <div class="bubble" id="bubble">Вітаю, юний мовознавцю! Обирай будь-яку кульку на ялинці знань — за кожну пройдену станцію я покладу тобі подарунок.</div>
+  </div>
+</header>
+
+<style>
+.sack{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.sack .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px max(4vw,14px)}
+.sack label{font-weight:800;font-size:15px}
+.sack input{font:inherit;font-size:16px;border:0;border-radius:10px;padding:8px 12px;width:min(220px,48vw);color:#222;background:#fff}
+.meter{flex:1 1 220px;display:flex;align-items:center;gap:10px}
+.track{flex:1;height:14px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#fff1a8);border-radius:9px;transition:width .6s}
+.cnt{font-weight:800;white-space:nowrap}
+.gifts{display:flex;flex-wrap:wrap;gap:2px;font-size:20px;line-height:1;max-width:100%}
+.gifts span{display:inline-block;animation:pop .5s}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.4)}100%{transform:scale(1)}}
+.ghost{background:transparent;border:2px solid rgba(255,255,255,.6);color:#fff;border-radius:10px;padding:6px 12px;min-height:40px;font-size:14px;font-weight:700}
+</style>
+<div class="sack" role="region" aria-label="Мішечок подарунків">
+  <div class="wrap">
+    <label for="nm">Твоє ім’я:</label><input id="nm" maxlength="40" placeholder="Ім’я для диплома" autocomplete="off">
+    <div class="meter"><span aria-hidden="true">🎁</span><div class="track"><div class="fill" id="fill"></div></div><span class="cnt" id="cnt">0 / 16</span></div>
+    <div class="gifts" id="gifts" aria-label="Отримані подарунки"></div>
+  </div>
+</div>
+
+<style>
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:6px}
+.how{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:14px 16px;font-size:16px}
+.how b{color:var(--red2)}
+.sec{margin-top:clamp(34px,5vw,56px)}
+.sech{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding-bottom:10px;border-bottom:3px dotted var(--line)}
+.sech h2{font-size:clamp(28px,3.6vw,40px);color:var(--red2)}
+.sech span{color:var(--mute);font-weight:700}
+.garland{height:26px;margin:6px 0 4px;background:radial-gradient(circle at 50% 30%,var(--gold) 0 5px,transparent 6px) 0 0/44px 26px repeat-x,radial-gradient(circle at 50% 30%,var(--red) 0 5px,transparent 6px) 22px 6px/44px 26px repeat-x}
+.tree{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr));gap:18px 14px;margin-top:10px}
+.ball{position:relative;background:none;border:0;color:var(--ink);text-align:center;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:16px}
+.ball .orb{position:relative;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font-family:"Lobster",cursive;font-size:40px;color:#fff;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 8%,transparent 22%),radial-gradient(circle at 50% 55%,var(--c1),var(--c2));box-shadow:0 10px 18px rgba(0,0,0,.22),inset -8px -10px 18px rgba(0,0,0,.25);transition:transform .25s}
+.ball .orb::before{content:"";position:absolute;top:-12px;left:50%;width:26px;height:14px;transform:translateX(-50%);background:linear-gradient(90deg,#b8860b,#ffe28a,#b8860b);border-radius:4px}
+.ball .orb::after{content:"";position:absolute;top:-30px;left:50%;width:2px;height:20px;background:var(--mute);opacity:.5}
+.ball:hover .orb,.ball:focus-visible .orb{transform:rotate(-6deg) scale(1.06)}
+.ball .au{font-weight:800;font-size:14px;line-height:1.25}
+.ball .wk{font-size:14px;color:var(--mute);line-height:1.25}
+.ball .stars{font-size:15px;color:var(--gold);letter-spacing:1px;min-height:18px;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.ball.done .orb{font-family:inherit;font-size:46px}
+.ball.done .orb>i{position:absolute;bottom:-4px;right:-4px;font-style:normal;font-size:14px;background:var(--ok);color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;border:3px solid var(--bg)}
+</style>
+<main class="band"><div class="wrap">
+  <div class="intro">
+    <div class="how">🎄 <b>Як грати.</b> Обери кульку-станцію. Спершу прочитай «Пригадаймо» — коротку теорію, потім виконай усі вправи станції. Таблиці в теорії можна гортати вбік.</div>
+    <div class="how">⭐ <b>Зірочки.</b> Без жодної помилки — 3 зірки, з однією — 2, з більшою кількістю — 1. Помилятися можна: пробуй ще!</div>
+    <div class="how">🎁 <b>Подарунки.</b> За кожну станцію Святий Миколай кладе дарунок у мішечок, за весь розділ — особливий сюрприз, а за всі 16 — диплом.</div>
+  </div>
+  <div id="map"></div>
+</div></main>
+
+<style>
+.diploma{background:var(--pine);color:#fff8e6}
+.dip{max-width:860px;margin:0 auto;background:#fffaf0;color:#2a1a10;border-radius:22px;padding:clamp(22px,4vw,44px);text-align:center;border:8px double var(--gold);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.dip h2{font-size:clamp(34px,5vw,52px);color:var(--red)}
+.dip .who{font-family:"Lobster",cursive;font-size:clamp(28px,4vw,40px);color:var(--pine);margin:.3em 0}
+.dip .gg{font-size:26px;line-height:1.4;margin:14px 0;word-break:break-all}
+.dip .lock{color:#6b5a48}
+.btn{background:var(--red);color:#fff;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:800;font-size:16px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.dip .btn.alt{color:#2a1a10;border-color:#d8c7a7}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+footer{padding:22px max(5vw,16px);text-align:center;color:var(--mute);font-size:14px}
+</style>
+<section class="band diploma" aria-label="Диплом">
+  <div class="dip" id="dip"></div>
+</section>
+<footer>Станції укладено за презентаціями «Числівник як частина мови», «Відмінювання числівників», «Узгодження числівників з іменниками» та «Час і числівники (НМТ)». Прогрес зберігається лише в цьому браузері.</footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:rgba(5,15,12,.72);display:none;align-items:flex-start;justify-content:center;padding:max(3vh,10px) 10px;overflow-y:auto}
+.ov.on{display:flex}
+.pan{position:relative;width:min(780px,100%);background:var(--card);color:var(--ink);border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.4);overflow:hidden;margin-bottom:20px}
+.ph{padding:20px 22px 16px;color:#fff;background:linear-gradient(135deg,var(--c2),var(--c1))}
+.ph small{font-weight:800;opacity:.9}
+.ph h3{font-size:clamp(26px,3.6vw,36px);margin-top:4px}
+.ph .au{font-weight:700;opacity:.95}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:24px;line-height:1}
+.pb{padding:18px 22px 22px}
+.theory{background:light-dark(#fff6e2,#0d2b20);border-left:6px solid var(--gold);border-radius:12px;padding:14px 16px;font-size:16px}
+.theory h4{margin:0 0 6px;font-size:18px;color:var(--red2)}
+.theory p{margin:.45em 0}
+.theory .scroll{overflow-x:auto;margin:.5em 0}.theory table{border-collapse:collapse;font-size:14px;min-width:100%}.theory th,.theory td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}.theory th{background:var(--card)}
+.tl{margin-top:10px;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+.steps{display:flex;gap:8px;margin:18px 0 10px;align-items:center;font-weight:800;color:var(--mute);font-size:14px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--line)}.dot.cur{background:var(--gold)}.dot.ok{background:var(--ok)}
+.q{font-weight:800;font-size:18px;margin:4px 0 12px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;font-size:16px}
+.opt:hover{border-color:var(--gold)}
+.opt.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff;animation:shake .4s}
+.opt.pick{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold) inset}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tf{display:grid;gap:10px}
+.tfr{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 10px 8px 14px;font-size:16px}
+.tfr.good{border-color:var(--ok)}.tfr.wrong{border-color:var(--bad);animation:shake .4s}
+.tfb{display:flex;gap:6px}
+.tfb button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;min-height:44px;font-size:14px;font-weight:700}
+.tfb button.on{background:var(--pine);color:#fff;border-color:var(--pine)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt .col{display:grid;gap:8px;align-content:start}
+.mt .opt{font-size:15px}
+.mt .opt.done{background:var(--ok);border-color:var(--ok);color:#fff;opacity:.85}
+.ans{min-height:52px;display:flex;flex-wrap:wrap;gap:8px;padding:8px;border:2px dashed var(--gold);border-radius:12px;margin-bottom:10px;counter-reset:n}
+.ans .chip{counter-increment:n}.ans .chip::before{content:counter(n)". ";font-weight:800}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:22px;padding:8px 14px;min-height:44px;font-size:15px}
+.word{display:flex;flex-wrap:wrap;gap:10px}
+.word input{flex:1 1 220px;font:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.fb{margin-top:12px;border-radius:12px;padding:10px 14px;font-size:16px;display:none}
+.fb.on{display:block}.fb.g{background:light-dark(#e3f6ea,#123f28);border:2px solid var(--ok)}.fb.b{background:light-dark(#fde8e8,#4a1a1a);border:2px solid var(--bad)}
+.act{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:14px}
+@media(max-width:600px){.mt{grid-template-columns:1fr 1fr;gap:6px}.mt .opt{font-size:14px;padding:8px}.pb{padding:16px 14px 18px}.tfr{grid-template-columns:1fr}}
+/* подарунок */
+.gift{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(5,15,12,.8);padding:16px}
+.gift.on{display:grid}
+.gcard{position:relative;width:min(460px,100%);background:#fffaf0;color:#2a1a10;border-radius:24px;padding:26px 22px;text-align:center;border:6px solid var(--gold);animation:pop .55s}
+.gcard h3{font-size:32px;color:var(--red)}
+.box{font-size:92px;line-height:1.1;margin:10px 0;animation:spin 1.1s}
+@keyframes spin{0%{transform:scale(.2) rotate(-40deg)}60%{transform:scale(1.25) rotate(10deg)}100%{transform:scale(1)}}
+.gname{font-weight:800;font-size:20px}
+.gst{font-size:28px;color:#e0a800;margin:6px 0}
+.bonus{margin-top:10px;background:#fff0c2;border-radius:12px;padding:10px;font-weight:700}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:61}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="pan" id="pan"></div></div>
+<div class="gift" id="gift" role="dialog" aria-modal="true"><div class="gcard" id="gcard"></div></div>
+<canvas id="conf"></canvas>
+
+<script>
+{
+const SEC=[
+ {n:"Числівник як частина мови",c:["#1f9d6b","#0b4a33"],bonus:["🎁","Великий подарунковий мішок — за весь розділ!"]},
+ {n:"Відмінювання числівників",c:["#2f7fd1","#123f78"],bonus:["❄️","Кришталева сніжинка — за весь розділ!"]},
+ {n:"Узгодження числівників з іменниками",c:["#c27c0e","#5e3a05"],bonus:["🌟","Різдвяна зоря — за весь розділ!"]},
+ {n:"Числівники в позначенні часу й дат",c:["#e0243f","#7d0718"],bonus:["🎄","Велика різдвяна ялинка — за весь розділ!"]}
+];
+const ST=[
+// ===== 1. ЧИСЛІВНИК ЯК ЧАСТИНА МОВИ
+{s:0,a:"Числівник як частина мови",w:"Що таке числівник",g:["⭐","Вифлеємська зірка"],
+th:`<p><b>Числівник</b> — самостійна частина мови, яка означає <b>число, кількість або порядок</b> предметів при лічбі й відповідає на питання <b>скільки? котрий?</b></p><p>скільки? — десять, двадцять чотири, четверо, одна друга, обидва, декілька;<br>котрий? — перший, двадцять третій, п’ятдесятий.</p><p><b>Не плутай</b> числівники зі словами, утвореними від них:<br>іменники (що?) — п’ятірка, сотня, третина;<br>прикметники (який?) — восьмигодинний, п’ятиповерховий;<br>дієслова (що робити?) — подвоїти, роздвоїтися;<br>прислівники (як? наскільки?) — учетверо, натроє, двічі.</p><p><b>Наголос:</b> у числівниках на <b>-десят</b> наголошений останній склад: п’ятдеся́т, сімдеся́т; у числівниках на <b>-адцять</b> — передостанній: одина́дцять, двана́дцять, вісімна́дцять.</p>`,
+tl:"Числівник відповідає на питання <b>скільки?</b> або <b>котрий?</b> Слова «трійка», «потрійний», «потроїти», «натроє» — не числівники.",
+q:[{t:"mc",q:"Яке слово є числівником?",o:["троє","трійка","потрійний","потроїти"]},
+ {t:"mc",q:"Яке слово є числівником?",o:["четвертий","четвірка","учетверо","чверть"]},
+ {t:"match",q:"До якої частини мови належить слово?",p:[["п’ятірка","іменник"],["п’ятиповерховий","прикметник"],["подвоїти","дієслово"],["натроє","прислівник"]]},
+ {t:"mc",q:"У якому реченні є числівник?",o:["Дуб уже ріс кількадесят років.","Лінивий двічі ходить, скупий двічі платить.","Майнули в повітрі десятки крил.","Стокілометрову відстань подолали дуже швидко."]},
+ {t:"tf",q:"Правда чи міф?",s:[["Слово «сотня» — числівник.",0],["«Двічі» — прислівник.",1],["«Обидва» — числівник.",1],["«Одиниця» — числівник.",0]]},
+ {t:"mc",q:"Де правильно поставлено наголос?",o:["п’ятдеся́т, одина́дцять","п’я́тдесят, одина́дцять","п’ятдеся́т, оди́надцять","п’я́тдесят, оди́надцять"]}]},
+{s:0,a:"Числівник як частина мови",w:"Кількісні й порядкові. Розряди",g:["🍪","Імбирний пряник"],
+th:`<p>За значенням числівники бувають <b>кількісні</b> (скільки? — два, двоє, обидва, одна друга, декілька) і <b>порядкові</b> (котрий? — другий, сорок третій, сотий).</p><div class="scroll"><table><tr><th>Розряд кількісних</th><th>Що означають</th><th>Приклади</th></tr><tr><td>Власне кількісні</td><td>цілі числа</td><td>вісім, десять, сто, нуль, тисяча</td></tr><tr><td>Дробові</td><td>частини цілого</td><td>дві цілі, три десяті, півтора, півтори, півтораста</td></tr><tr><td>Збірні</td><td>кількість предметів як одне ціле</td><td>двоє, четверо, десятеро, обидва, обидві, двійко</td></tr><tr><td>Неозначено-кількісні</td><td>точно не визначену кількість</td><td>багато, мало, чимало, кілька, декілька, кільканадцять, кількасот</td></tr></table></div><p><b>Пізнавальна перерва:</b> власне кількісних числівників у мові лише 42, а їхніх поєднань — безліч. Від деяких числівників можна утворити пестливі форми: двійко, багатенько, чималенько.</p>`,
+tl:"Кількісні: власне кількісні, дробові, збірні, неозначено-кількісні. Порядкові відповідають на питання <b>котрий?</b>",
+q:[{t:"match",q:"Установіть відповідність між розрядом і числівниками.",p:[["Власне кількісні","тисяча, нуль, мільйон"],["Дробові","п’ять восьмих, півтора"],["Збірні","двоє, шестеро, тридцятеро"],["Неозначено-кількісні","декілька, кільканадцять, чимало"],["Порядкові","сьомий, п’ятсот перший"]]},
+ {t:"mc",q:"Гра «Зайве слово»: сорок перший, чотирнадцятий, двадцять, восьмий.",o:["двадцять","сорок перший","чотирнадцятий","восьмий"],e:"«Двадцять» — кількісний, решта — порядкові."},
+ {t:"mc",q:"Гра «Зайве слово»: десять, двадцятеро, обидва, семеро.",o:["десять","двадцятеро","обидва","семеро"],e:"«Десять» — власне кількісний, решта — збірні."},
+ {t:"mc",q:"Гра «Зайве слово»: кільканадцять, сто, кількасот, чимало.",o:["сто","кільканадцять","кількасот","чимало"],e:"«Сто» — власне кількісний, решта — неозначено-кількісні."},
+ {t:"mc",q:"Гра «Зайве слово»: дві треті, півтора, шість десятих, обидві.",o:["обидві","дві треті","півтора","шість десятих"],e:"«Обидві» — збірний, решта — дробові."},
+ {t:"word",q:"Як називається розряд числівників, що означають кількість предметів як одне ціле? (одне слово)",a:["збірні","збірний"]}]},
+{s:0,a:"Числівник як частина мови",w:"Прості, складні, складені",g:["🧦","Різдвяна шкарпетка"],
+th:`<p>За будовою числівники бувають:</p><p><b>Прості</b> — мають один корінь: сім, сто, десять, сорок, третій.</p><p><b>Складні</b> — одне слово з двома і більше коренями: вісімнадцять, п’ятдесят, двісті, стодвадцятивосьмитисячний.</p><p><b>Складені</b> — складаються з двох і більше слів: двадцять п’ять, одна друга, триста двадцять шостий.</p>`,
+tl:"Простий — один корінь; складний — кілька коренів в одному слові; складений — кілька слів.",
+q:[{t:"mc",q:"Який числівник складний?",o:["двісті","сорок","сто","тридцять один"]},
+ {t:"mc",q:"Який числівник складений?",o:["сто двадцять","стодвадцятий","дев’ятсот","десять"]},
+ {t:"mc",q:"Який числівник простий?",o:["сорок","п’ятдесят","одинадцять","сімсот"]},
+ {t:"tf",q:"Правда чи міф?",s:[["«Стодвадцятивосьмитисячний» — складний числівник.",1],["«Триста двадцять шостий» — простий числівник.",0],["«Одна друга» — складений числівник.",1],["«Вісімнадцять» — складений числівник.",0]]},
+ {t:"match",q:"Знайди пари.",p:[["третій","простий"],["вісімсот","складний"],["сорок сьомий","складений"]]}]},
+{s:0,a:"Числівник як частина мови",w:"Збірні числівники: двоє чи два?",g:["🔔","Срібний дзвіночок"],
+th:`<p><b>Збірні числівники поєднуємо</b> з іменниками:</p><p>• чоловічого роду — назвами осіб: двоє матросів, троє тубільців;<br>• назвами тварин чоловічого роду: двоє котів;<br>• назвами малят: п’ятеро поросят, двоє курчат, двоє козенят;<br>• іменниками середнього роду: четверо відер;<br>• іменниками, що мають лише множину: двоє ножиць, дверей, штанів, саней.</p><p><b>Не поєднуємо</b> збірні числівники з іменниками <b>жіночого роду</b> (крім «обидві»: обидві сестри) та з <b>неістотами чоловічого роду</b>: два намети, а не «двоє наметів».</p><p>Числівник <b>обоє</b> вживаємо, коли йдеться про двох осіб різної статі: обоє — брат і сестра.</p>`,
+tl:"<b>Не можна:</b> троє кіз, четверо овечок, двоє наметів, двоє човнів. <b>Можна:</b> три кози, чотири овечки, два намети, два човни.",
+q:[{t:"tf",q:"Лист ельфа з майстерні Святого Миколая. Позначте, чи правильно вжито числівник.",s:[["У майстерні працюють троє ельфів.",1],["На полиці стоять двоє ящиків.",0],["Біля ялинки сплять четверо кошенят.",1],["Пані Метелиця має троє доньок.",0],["Сани везуть четверо оленів.",1]]},
+ {t:"mc",q:"Яке сполучення правильне?",o:["обидві подруги","двоє подруг","троє сестер","обидва подруги"]},
+ {t:"mc",q:"Коли вживаємо числівник «обоє»?",o:["Коли йдеться про двох осіб різної статі","Коли йдеться про два предмети жіночого роду","Завжди замість «два»","Лише з назвами тварин"]},
+ {t:"mc",q:"Як виправити помилку: «Ми маємо двоє наметів»?",o:["два намети","двох наметів","двоє намета","обоє наметів"]},
+ {t:"tf",q:"Чи можна поєднати зі збірним числівником (двоє…)?",s:[["двоє саней",1],["двоє рюкзаків",0],["двоє курчат",1],["двоє корів",0],["двоє дверей",1]]},
+ {t:"word",q:"Як правильно: ___ (два / двоє) олівці?",a:["два"]}]},
+// ===== 2. ВІДМІНЮВАННЯ
+{s:1,a:"Відмінювання числівників",w:"Один; два, три, чотири",g:["⛄","Сніговик"],
+th:`<p><b>Один</b> змінюється за родами, числами й відмінками.</p><div class="scroll"><table><tr><th>Відм.</th><th>ч. р.</th><th>ж. р.</th><th>с. р.</th><th>мн.</th></tr><tr><td>Н.</td><td>один</td><td>одна</td><td>одне</td><td>одні</td></tr><tr><td>Р.</td><td>одного</td><td>одної, однієї</td><td>одного</td><td>одних</td></tr><tr><td>Д.</td><td>одному</td><td>одній</td><td>одному</td><td>одним</td></tr><tr><td>Зн.</td><td>один, одного</td><td>одну</td><td>одне</td><td>одні, одних</td></tr><tr><td>Ор.</td><td>одним</td><td>одною, однією</td><td>одним</td><td>одними</td></tr><tr><td>М.</td><td>на одному, однім</td><td>на одній</td><td>на одному, однім</td><td>на одних</td></tr></table></div><div class="scroll"><table><tr><th>Відм.</th><th>два / дві</th><th>три</th><th>чотири</th></tr><tr><td>Р.</td><td>двох</td><td>трьох</td><td>чотирьох</td></tr><tr><td>Д.</td><td>двом</td><td>трьом</td><td>чотирьом</td></tr><tr><td>Зн.</td><td>два (дві), двох</td><td>три, трьох</td><td>чотири, чотирьох</td></tr><tr><td>Ор.</td><td>двома</td><td>трьома</td><td>чотирма</td></tr><tr><td>М.</td><td>на двох</td><td>на трьох</td><td>на чотирьох</td></tr></table></div>`,
+tl:"Ор. в.: двома, трьома, <b>чотирма</b> (без м’якого знака).",
+q:[{t:"word",q:"Напишіть Ор. в. числівника «чотири».",a:["чотирма"]},
+ {t:"mc",q:"Оберіть правильну форму: «разом з ___ подругою» (одна).",o:["однією","однієї","одній","одну"]},
+ {t:"mc",q:"Д. в. числівника «три»:",o:["трьом","трьох","трьома","трем"]},
+ {t:"word",q:"Допишіть: «подарунки для ___ друзів» (3).",a:["трьох"]},
+ {t:"tf",q:"Правда чи міф?",s:[["«Один» змінюється за родами, числами й відмінками.",1],["Ор. в. «чотирма» пишемо з м’яким знаком.",0],["Р. в. від «два» — «двох».",1],["М. в. від «одна» — «на одній».",1]]},
+ {t:"mc",q:"Як правильно: «допомогти ___ друзям» (3)?",o:["трьом","трьома","трьох","три"]}]},
+{s:1,a:"Відмінювання числівників",w:"П’ять–тридцять, 50–80; сорок, дев’яносто, сто",g:["🕯️","Святвечірня свічка"],
+th:`<p>Числівники від <b>п’яти до тридцяти</b> та від <b>п’ятдесяти до вісімдесяти</b> у всіх відмінках, крім називного, мають <b>паралельні форми</b>.</p><div class="scroll"><table><tr><th>Відм.</th><th>п’ять</th><th>сім</th><th>шістдесят</th></tr><tr><td>Р.</td><td>п’яти, п’ятьох</td><td>семи, сімох</td><td>шістдесяти, шістдесятьох</td></tr><tr><td>Д.</td><td>п’яти, п’ятьом</td><td>семи, сімом</td><td>шістдесяти, шістдесятьом</td></tr><tr><td>Зн.</td><td>п’ять, п’ятьох</td><td>сім, сімох</td><td>шістдесят, шістдесятьох</td></tr><tr><td>Ор.</td><td>п’ятьма, п’ятьома</td><td>сьома, сімома</td><td>шістдесятьма, шістдесятьома</td></tr><tr><td>М.</td><td>на п’яти, п’ятьох</td><td>на семи, сімох</td><td>на шістдесяти, шістдесятьох</td></tr></table></div><p>У назвах десятків змінюється <b>лише друга частина</b>: шістдесяти.</p><p><b>Сорок, дев’яносто, сто</b> в усіх відмінках, крім називного й знахідного, мають закінчення <b>-а</b>: сорока, дев’яноста, ста (не «сорокам», не «стами»).</p>`,
+tl:"Ор. в.: п’ятьма (п’ятьома), сьома (сімома), вісьма (вісьмома); сорока, дев’яноста, ста.",
+q:[{t:"word",q:"Напишіть Ор. в. числівника «вісім» (одну з форм).",a:["вісьма","вісьмома"]},
+ {t:"mc",q:"Розмовляти ___ мовами (7).",o:["сьома (сімома)","семима","сімма","сімьома"]},
+ {t:"mc",q:"Побувати в ___ містах (40).",o:["сорока","сорокох","сорокам","сорок"]},
+ {t:"mc",q:"Триває протягом ___ днів (90).",o:["дев’яноста","дев’яностих","дев’яносто","дев’яностьох"]},
+ {t:"mc",q:"Похвалитися ___ перемогами (8).",o:["вісьма (вісьмома)","восьма","вісьмами","восьмома"]},
+ {t:"mc",q:"Який числівник відрізняється від інших типом відмінювання?",o:["тридцять","сто","дев’яносто","сорок"],e:"Сто, дев’яносто, сорок мають закінчення -а, а «тридцять» — паралельні форми."},
+ {t:"tf",q:"Правда чи міф?",s:[["У числівнику «шістдесят» змінюється лише друга частина.",1],["Ор. в. від «сто» — «стами».",0],["«П’ятнадцятьом» — правильна паралельна форма Д. в.",1]]}]},
+{s:1,a:"Відмінювання числівників",w:"Сотні, тисяча, мільйон, нуль",g:["🦌","Олень Святого Миколая"],
+th:`<p>У назвах сотень (двісті — дев’ятсот) змінюються <b>обидві частини</b>.</p><div class="scroll"><table><tr><th>Відм.</th><th>двісті</th><th>вісімсот</th></tr><tr><td>Р.</td><td>двохсот</td><td>восьмисот</td></tr><tr><td>Д.</td><td>двомстам</td><td>восьмистам</td></tr><tr><td>Зн.</td><td>двісті</td><td>вісімсот, восьмисот</td></tr><tr><td>Ор.</td><td>двомастами</td><td>вісьмастами, вісьмомастами</td></tr><tr><td>М.</td><td>на двохстах</td><td>на восьмистах</td></tr></table></div><p><b>Нуль, тисяча, мільйон, мільярд</b> відмінюються як іменники.</p><div class="scroll"><table><tr><th>Відм.</th><th>тисяча</th><th>мільйон</th></tr><tr><td>Р.</td><td>тисячі</td><td>мільйона</td></tr><tr><td>Д.</td><td>тисячі</td><td>мільйону, мільйонові</td></tr><tr><td>Зн.</td><td>тисячу</td><td>мільйон</td></tr><tr><td>Ор.</td><td>тисячею</td><td>мільйоном</td></tr><tr><td>М.</td><td>на тисячі</td><td>на мільйоні</td></tr></table></div>`,
+tl:"Р. в.: двохсот, трьохсот, чотирьохсот, п’ятисот, шестисот, семисот, восьмисот, дев’ятисот.",
+q:[{t:"mc",q:"У якому числівнику змінюються обидві частини?",o:["двісті","двадцять","дванадцять","шістдесят"]},
+ {t:"word",q:"Допишіть: «близько ___ переглядів» (200).",a:["двохсот"]},
+ {t:"mc",q:"Школа з ___ учнями (600).",o:["шістьмастами (шістьомастами)","шестистами","шістсотами","шестисотами"]},
+ {t:"mc",q:"Ор. в. числівника «тисяча»:",o:["тисячею","тисячою","тисячьою","тисячами"]},
+ {t:"mc",q:"Більше ___ років (500).",o:["п’ятисот","п’ятьсот","п’ятиста","п’ятьохсот"]},
+ {t:"tf",q:"Правда чи міф?",s:[["«На восьмистах» — правильна форма М. в.",1],["«Нуль» відмінюється як іменник.",1],["Д. в. від «триста» — «трьохстам».",0],["Р. в. від «мільйон» — «мільйона».",1]]}]},
+{s:1,a:"Відмінювання числівників",w:"Складені й дробові числівники",g:["🧤","Теплі рукавички"],
+th:`<p>У <b>складених кількісних</b> числівниках кожне слово відмінюємо за своїм типом, а форми, де можливо, мають бути <b>однотипними</b>: двадцяти шести (а не «двадцяти шістьох»).</p><div class="scroll"><table><tr><th>Відм.</th><th>сімсот п’ятдесят шість</th></tr><tr><td>Р.</td><td>семисот п’ятдесяти (п’ятдесятьох) шести (шістьох)</td></tr><tr><td>Д.</td><td>семистам п’ятдесяти (п’ятдесятьом) шести (шістьом)</td></tr><tr><td>Ор.</td><td>сьомастами (сімомастами) п’ятдесятьма (п’ятдесятьома) шістьма (шістьома)</td></tr><tr><td>М.</td><td>на семистах п’ятдесяти (п’ятдесятьох) шести (шістьох)</td></tr></table></div><p>У <b>дробових</b> чисельник змінюється як кількісний, знаменник — як порядковий: дев’ять десятих, дев’яти десятих, дев’яти десятим, дев’ятьма десятими, на дев’яти десятих. <b>Півтора, півтори, півтораста — незмінні.</b></p><p>У <b>складених порядкових</b> змінюється лише <b>останнє слово</b>: двісті сорок четвертий → двісті сорок четвертого, на двісті сорок четвертому.</p>`,
+tl:"Кількісний складений: змінюється кожне слово. Порядковий складений: змінюється лише останнє.",
+q:[{t:"match",q:"Відмінки числівника «двісті сорок чотири».",p:[["Р. в.","двохсот сорока чотирьох"],["Д. в.","двомстам сорока чотирьом"],["Ор. в.","двомастами сорока чотирма"],["М. в.","на двохстах сорока чотирьох"]]},
+ {t:"mc",q:"Ор. в. числівника «дев’ять десятих»:",o:["дев’ятьма десятими","дев’ятьма десятьма","дев’ятьома десятих","дев’яти десятими"]},
+ {t:"mc",q:"Ор. в. числівника «дев’ятсот дев’яносто чотири»:",o:["дев’ятьмастами дев’яноста чотирма","дев’ятистами дев’яноста чотирма","дев’ятьмастами дев’яностами чотирма","дев’ятьмастами дев’яноста чотирьома"]},
+ {t:"mc",q:"«На ___ кілометрі» (244-й).",o:["двісті сорок четвертому","двохстах сорока четвертому","двісті сорока четвертому","двохсот сорок четвертому"]},
+ {t:"mc",q:"Яка форма має однотипні частини?",o:["двадцяти шести","двадцяти шістьох","двадцятьох шести","двадцяти шістьом"]},
+ {t:"tf",q:"Правда чи міф?",s:[["«Півтора» змінюється за відмінками.",0],["У складених порядкових змінюється лише останнє слово.",1],["У дробових знаменник змінюється як порядковий числівник.",1]]}]},
+{s:1,a:"Відмінювання числівників",w:"Тренажер НМТ: відмінювання",g:["🍊","Різдвяна мандаринка"],
+th:`<p><b>Пам’ятка перед тренажером:</b></p><p>1. «Один» змінюється за родами, числами й відмінками.<br>2. Від п’яти до тридцяти та від п’ятдесяти до вісімдесяти — паралельні форми (крім Н. в.).<br>3. У назвах десятків змінюється лише друга частина, у назвах сотень — обидві.<br>4. Сорок, дев’яносто, сто — закінчення -а в усіх відмінках, крім Н. і Зн.<br>5. Нуль, тисяча, мільйон, мільярд — як іменники.<br>6. Збірні й неозначено-кількісні відмінюються подібно до власне кількісних.<br>7. Дробові: чисельник — як кількісний, знаменник — як порядковий.<br>8. Півтора, півтори, півтораста — незмінні.</p>`,
+tl:"Дати: «у тисяча шістсот п’ятдесят першому році», «тисяча шістсот п’ятдесят першого року» — змінюється лише останнє слово.",
+q:[{t:"mc",q:"Позначте рядок, у якому в усіх числівниках відмінюється тільки друга частина.",o:["п’ятдесят, шістдесят, сімдесят, вісімдесят","триста, п’ятсот, шістсот, вісімсот","двісті, шістдесят, сімсот, тридцять","чотириста, дев’яносто, вісімдесят, сімсот"]},
+ {t:"mc",q:"Неправильною є відмінкова форма числівника в рядку:",o:["М. в. (на) трьохсот п’ятдесяти шести","Р. в. трьохсот п’ятдесяти шести","Д. в. трьомстам п’ятдесяти шести","Ор. в. трьомастами п’ятдесятьма шістьма"]},
+ {t:"mc",q:"Правильну форму числівника «сто вісімдесят сім» наведено в рядку:",o:["Р. в. ста вісімдесяти семи","Д. в. сто вісімдесяти семи","Зн. в. ста вісімдесят сім","Ор. в. ста вісімдесятьма сіма"]},
+ {t:"mc",q:"Правильну форму числівника «шістсот дев’яносто вісім» наведено в рядку:",o:["М. в. (на) шестистах дев’яноста вісьмох","Р. в. шестиста дев’яноста восьми","Д. в. шестисот дев’яноста вісьмом","Ор. в. шестистами дев’яноста вісьмома"]},
+ {t:"mc",q:"Відмінкову форму числівника вжито правильно в реченні:",o:["Богун виявив талант полководця під час Берестецької битви в червні тисяча шістсот п’ятдесят першого року.","Певніші відомості про козаків ми знаходимо коло року тисяча п’ятисот п’ятидесятого.","Якось, у тисячу шістсот сорок сьомому році, Чаплинський напав на Суботів.","Найперші відомості про козаків записані в тисяча чотирьохсот дев’яносто другому році."]},
+ {t:"mc",q:"У якому числівнику на місці пропуску потрібен м’який знак?",o:["Шіст…мастами","Чотир…ма","П’ят…надцять","П’ят…десяти"]},
+ {t:"mc",q:"«Зміни до Конституції України ухвалюються ___ голосами народних депутатів».",o:["трьомастами","трьохсот","трьомстам","триста"]},
+ {t:"match",q:"Виправте помилки: з’єднайте неправильну форму з правильною.",p:[["Шестистам сорокам шістьом","шестистам сорока шістьом"],["Стами тринадцятьма","ста тринадцятьма"],["Двумстам п’ятдесятьом","двомстам п’ятдесятьом"],["Семиста двадцяти трьох","семисот двадцяти трьох"]]}]},
+// ===== 3. УЗГОДЖЕННЯ
+{s:2,a:"Узгодження з іменниками",w:"Один; два–чотири; п’ять і більше",g:["🎀","Бантик для подарунка"],
+th:`<p><b>1.</b> Числівник <b>один</b> узгоджується з іменником у роді, числі й відмінку: один рецепт, одна піца, одне лате, одні двері. Так само в складених на «один»: двадцять один кілограм, двадцять одне замовлення.</p><p><b>2.</b> З числівниками <b>два (обидва), три, чотири</b> і складеними на два, три, чотири іменники вживаємо в <b>Н. в. множини</b>: два (вони) помідори, три ананаси, двадцять чотири тижні.</p><p><b>Зверніть увагу:</b> у Р. в. однини вживаємо іменники, які в однині й множині мають різні основи (два друга), та іменники із суфіксом -ин-: два киянина (бо кияни), три селянина, але три грузини (бо грузини). <b>Два чоловіки</b> — про представників чоловічої статі; <b>два чоловіка</b> — про осіб обох статей.</p><p><b>3.</b> З числівниками <b>п’ять і більше</b> та складеними на п’ять — дев’ять іменники вживаємо в <b>Р. в. множини</b>: п’ять (їх) кілограмів, сорок шість печериць.</p>`,
+tl:"Перевірка: два (<b>вони</b>) помідори; п’ять (<b>їх</b>) помідорів.",
+q:[{t:"tf",q:"Як правильно? Позначте правильні сполучення.",s:[["два сири",1],["двадцять три перців",0],["п’ять помідор",0],["двісті грамів",1],["тридцять одна свічка",1]]},
+ {t:"mc",q:"Як правильно?",o:["три киянина","три кияни","три киянини"]},
+ {t:"mc",q:"Як правильно?",o:["три грузини","три грузина","три грузинів"]},
+ {t:"mc",q:"Коли кажемо «два чоловіка»?",o:["Коли йдеться про осіб обох статей","Коли йдеться лише про чоловіків","Ніколи — це помилка","Коли йдеться про дітей"]},
+ {t:"mc",q:"Сто два ___ (кілометр).",o:["кілометри","кілометра","кілометрів"]},
+ {t:"word",q:"Узгодьте: двадцять один ___ (подарунок).",a:["подарунок"]},
+ {t:"word",q:"Узгодьте: сорок шість ___ (сніжинка).",a:["сніжинок"]}]},
+{s:2,a:"Узгодження з іменниками",w:"Дробові, півтора, з половиною, тисяча",g:["🍬","Різдвяний льодяник"],
+th:`<p><b>4.</b> З <b>дробовими</b> числівниками іменники вживаємо в <b>Р. в. однини</b>: одна друга (його) метра, півтора кілограма, п’ять десятих відсотка.</p><p><b>Півтора</b> — з іменниками чоловічого й середнього роду: півтора шматочка; <b>півтори</b> — з іменниками жіночого роду: півтори піци. Лише <b>півтораста</b> поєднується з іменником у Р. в. множини: півтораста гривень.</p><p><b>5.</b> Якщо до складу числівника входять слова <b>з половиною, з третиною, з чвертю</b>, іменник узгоджуємо з цілим числом: два з половиною шматки, три з половиною ложки, п’ять із чвертю частин.</p><p><b>6.</b> З числівниками <b>тисяча, мільйон, мільярд</b> іменники вживаємо в Р. в. множини: тисяча піц, тисячею піц.</p>`,
+tl:"Дробові → Р. в. однини: півтора кілограма, нуль цілих п’ять десятих склянки.",
+q:[{t:"mc",q:"Півтора ___ (кілограм).",o:["кілограма","кілограми","кілограмів"]},
+ {t:"mc",q:"___ піци.",o:["Півтори","Півтора"]},
+ {t:"mc",q:"П’ять десятих ___ (відсоток).",o:["відсотка","відсотків","відсотки"]},
+ {t:"mc",q:"Три з половиною ___ (ложка).",o:["ложки","ложок","ложка"]},
+ {t:"mc",q:"Тисяча ___ (піца).",o:["піц","піци","піцами"]},
+ {t:"mc",q:"Півтораста ___ (гривня).",o:["гривень","гривні","гривня"]},
+ {t:"word",q:"Узгодьте: півтора ___ (шматочок).",a:["шматочка"]}]},
+{s:2,a:"Узгодження з іменниками",w:"Різдвяна кухня: пряники й кутя",g:["🥣","Мисочка куті"],
+th:`<p>Святий Миколай записав рецепти в поспіху — і всі іменники залишилися в початковій формі. Допоможіть узгодити їх із числівниками!</p><p><b>Імбирні пряники:</b> 300 (грам) борошна, 2 (яйце), 1,5 (ложка) мелених прянощів, 4 (ложка) меду, 0,5 (склянка) молока. З тіста виріжте 25 (зірочка) і 24 (пряник)-сніжинки.</p><p><b>Кутя:</b> 1 (склянка) пшениці, 3 (склянка) води, 200 (грам) маку, 5 (ложка) меду, 21 (горіх) для прикраси.</p><p>Пригадайте: 1 — узгодження в роді, числі й відмінку; 2–4 — Н. в. множини; 5 і більше — Р. в. множини; дробові — Р. в. однини.</p>`,
+tl:"300 грамів, 2 яйця, 1,5 ложки, 4 ложки, 0,5 склянки, 25 зірочок, 24 пряники…",
+q:[{t:"word",q:"300 ___ (грам) борошна.",a:["грамів"]},
+ {t:"word",q:"2 ___ (яйце).",a:["яйця"]},
+ {t:"mc",q:"1,5 ___ (ложка) мелених прянощів.",o:["ложки","ложок","ложка"]},
+ {t:"mc",q:"4 ___ (ложка) меду.",o:["ложки","ложок","ложка"]},
+ {t:"mc",q:"0,5 ___ (склянка) молока.",o:["склянки","склянок","склянка"]},
+ {t:"word",q:"25 ___ (зірочка).",a:["зірочок"]},
+ {t:"mc",q:"24 ___ (пряник).",o:["пряники","пряників","пряника"]},
+ {t:"mc",q:"21 ___ (горіх) для прикраси.",o:["горіх","горіхи","горіхів"]}]},
+{s:2,a:"Узгодження з іменниками",w:"Тренажер НМТ: узгодження",g:["🛷","Різдвяні санчата"],
+th:`<p><b>Пам’ятка:</b></p><p>1. Числівник <b>один</b> узгоджується з іменником у роді, числі й відмінку.<br>2. З числівниками <b>два (обидва), три, чотири</b> іменники вживаються в Н. в. множини.<br>3. З числівниками <b>п’ять і більше</b> іменники вживаємо в Р. в. множини.<br>4. З <b>дробовими</b> числівниками іменники вживаємо в Р. в. однини.<br>5. <b>З половиною</b> — узгоджуємо з цілим числом.<br>6. <b>Тисяча, мільйон, мільярд</b> — Р. в. множини.</p><p>Збірні числівники не поєднуємо з іменниками жіночого роду: <b>три учениці</b>, а не «троє учениць».</p>`,
+tl:"У складених числівниках іменник узгоджуємо з останнім словом: тисяча три абітурієнти.",
+q:[{t:"match",q:"Поєднайте частини правил.",p:[["Числівник «один» узгоджується…","з іменником у роді, числі й відмінку"],["З числівниками два, три, чотири…","іменники в Н. в. множини"],["З числівниками п’ять і більше…","іменники в Р. в. множини"],["З дробовими числівниками…","іменники в Р. в. однини"]]},
+ {t:"mc",q:"НЕПРАВИЛЬНО поєднано числівник з іменником у рядку:",o:["п’ять десятих відсотків","двадцять два комп’ютери","чотири з половиною роки","шістдесят п’ять гривень"]},
+ {t:"mc",q:"Неправильно поєднано числівник з іменником у рядку:",o:["сто два кілометра","чотири вікна","півтора гектара","п’ять десятих мікрона"]},
+ {t:"mc",q:"Старшокласники подякували ___ за чудову новину й розбіглися по ___, і лише ___ залишилися.",o:["Людмилі Володимирівні, кабінетах, три учениці","Людмилі Володимирівні, кабінетах, троє учениць","Людмилу Володимирівну, кабінетах, три учениці","Людмилі Володимирівній, кабінетам, троє учениць"]},
+ {t:"mc",q:"Медичний безпілотник набирає швидкість близько ___ кілометрів за годину й підвищує шанси на виживання ___ відсотків.",o:["дев’яноста, від восьми до вісімдесяти","дев’яносто, від восьми до вісімдесяти","дев’яноста, від вісьми до восьмидесяти","дев’яносто, від вісьми до вісімдесяти"]},
+ {t:"mc",q:"Емігрантські поневіряння Євгена Маланюка розпочалися з Польщі ще ___ року, у віці ___ років письменник залишає Європу й упродовж останніх ___ живе в США.",o:["тисяча дев’ятсот двадцятого, п’ятдесяти двох, дев’ятнадцяти","тисячу дев’ятсот двадцятого, п’ятидесяти двох, дев’ятнадцятьох","тисяча дев’ятисот двадцятого, п’ятидесяти двух, дев’ятнадцятьох","тисяча дев’ятсот двадцятого, п’ятдесяти двух, дев’ятнадцяти"]}]},
+// ===== 4. ЧАС І ДАТИ
+{s:3,a:"Час і дати",w:"Котра година?",g:["🕰️","Годинник із курантами"],
+th:`<p><b>Правило 1.</b> На позначення <b>годин</b> використовуємо <b>порядкові</b> числівники, а на позначення <b>хвилин</b> — <b>кількісні</b>: шоста година п’ять хвилин. Запитуємо: <b>«Котра година?»</b> («Скільки часу?» — про тривалість: «Скільки часу ви це робите? — Сорок вісім годин»).</p><p><b>Правило 2.</b> На позначення часу вживаємо прийменники <b>о, об, по, на, до, за, близько</b>. Прийменники <b>у, в, без, після, біля, коло</b> на позначення часу не вживаємо. 15 хвилин можна назвати словом <b>чверть</b>: чверть по шостій, чверть на сьому, за чверть сьома, чверть до сьомої.</p><div class="scroll"><table><tr><th>Схема</th><th>Приклад</th></tr><tr><td>(скільки?) хвилин <b>по</b> котрій</td><td>десять хвилин по сьомій</td></tr><tr><td>(скільки?) хвилин <b>на</b> котру</td><td>двадцять п’ять хвилин на восьму</td></tr><tr><td>(скільки?) хвилин <b>до</b> котрої</td><td>вісімнадцять хвилин до восьмої</td></tr><tr><td><b>за</b> (скільки?) хвилин котра</td><td>за десять хвилин восьма</td></tr><tr><td><b>о пів на</b> котру</td><td>о пів на восьму</td></tr></table></div><p><b>Неправильно:</b> три години п’ять хвилин; без п’яти три; п’ятнадцять хвилин десятого; десять хвилин після десятої; половина дев’ятого.</p>`,
+tl:"Години — порядкові (шоста), хвилини — кількісні (п’ять хвилин).",
+q:[{t:"mc",q:"На годиннику 5:45. Правильними є всі відповіді, ОКРІМ:",o:["п’ять годин сорок п’ять хвилин","п’ята година сорок п’ять хвилин","за чверть шоста","п’ятнадцять хвилин до шостої"]},
+ {t:"mc",q:"Правильно побудовано словосполучення на позначення часу в рядку:",o:["чверть на одинадцяту","сім годин п’ять хвилин","без десяти дванадцята","п’ять хвилин десятої"]},
+ {t:"mc",q:"Граматично правильна відповідь на запитання «Котра година?»:",o:["за п’ять одинадцята","дванадцять тридцять","половина дев’ятої","без двадцяти десять"]},
+ {t:"tf",q:"Правда чи міф?",s:[["«Без десяти три» — правильно.",0],["«Десять хвилин по третій» — правильно.",1],["«О пів на дев’яту» — правильно.",1],["«Половина дев’ятого» — правильно.",0]]},
+ {t:"match",q:"З’єднайте час і правильне формулювання.",p:[["7:30","о пів на восьму"],["6:45","за чверть сьома"],["7:10","десять хвилин по сьомій"],["7:50","за десять хвилин восьма"]]},
+ {t:"mc",q:"Як правильно запитати про час на годиннику?",o:["Котра година?","Скільки часу?","Скільки годин?","Який час?"]}]},
+{s:3,a:"Час і дати",w:"Різдвяний розклад Святого Миколая",g:["🎶","Колядка"],
+th:`<p>Ельф-помічник склав для Святого Миколая розклад на святковий ранок, але наробив помилок. Виправте їх!</p><p>1) Без п’ятнадцяти сім — пакування подарунків.<br>2) Десять хвилин після сьомої — годування оленів.<br>3) Двадцять п’ять хвилин восьмого — перевірка списку чемних дітей.<br>4) Половина восьмого — чаювання з пряниками.<br>5) Без вісімнадцяти вісім — розучування колядки.<br>6) Вісім (і ні хвилиною пізніше) — виїзд саней.</p><p>Пригадайте прийменники: <b>о, об, по, на, до, за, близько</b>; без «без», «після», «у».</p>`,
+tl:"За чверть сьома; десять хвилин по сьомій; двадцять п’ять хвилин на восьму; о пів на восьму.",
+q:[{t:"mc",q:"«Без п’ятнадцяти сім» правильно:",o:["За чверть сьома","Без чверті сім","Сорок п’ять хвилин сьомої","Шість сорок п’ять"]},
+ {t:"mc",q:"«Десять хвилин після сьомої» правильно:",o:["Десять хвилин по сьомій","Десять хвилин восьмого","Сім десять","Після сьомої десять хвилин"]},
+ {t:"mc",q:"«Двадцять п’ять хвилин восьмого» правильно:",o:["Двадцять п’ять хвилин на восьму","Сім двадцять п’ять","Двадцять п’ять хвилин після сьомої","Без тридцяти п’яти вісім"]},
+ {t:"mc",q:"«Половина восьмого» правильно:",o:["О пів на восьму","Пів восьмого","Половина восьмої","В пів восьмої"]},
+ {t:"mc",q:"«Без вісімнадцяти вісім» правильно:",o:["Вісімнадцять хвилин до восьмої","Без вісімнадцяти восьма","Сорок дві хвилини восьмого","Вісім без вісімнадцяти"]},
+ {t:"mc",q:"«Вісім (і ні хвилиною пізніше)» правильно:",o:["Рівно восьма","Рівно вісім","Вісім годин рівно","В вісім"]}]},
+{s:3,a:"Час і дати",w:"Дати й різдвяні свята",g:["🗓️","Різдвяний календар"],
+th:`<p><b>Правило 4.</b> У словосполученнях на позначення календарних дат використовуємо <b>порядкові</b> числівники. При відмінюванні змінюємо <b>лише першу частину</b> (порядковий числівник), а назва місяця завжди стоїть у <b>Р. в. однини</b>: двадцятого лютого, з двадцятим лютого, до двадцять п’ятого грудня.</p><p>У складених порядкових числівниках, що позначають рік, змінюється лише останнє слово: у дві тисячі двадцять шостому році; до дві тисячі двадцять сьомого року.</p><p><b>Різдвяний календар:</b> шостого грудня — День святого Миколая; двадцять четвертого грудня — Святвечір; двадцять п’ятого грудня — Різдво Христове; тридцять першого грудня — Щедрий вечір; шостого січня — Водохреще.</p>`,
+tl:"Вітаємо з двадцять п’ятим грудня; до шостого січня; першого вересня.",
+q:[{t:"mc",q:"«Вітаємо зі святом ___» (1 вересня):",o:["Першим вересня","Першим вереснем","Першим вересням","Першого вересня"]},
+ {t:"mc",q:"«Вітаємо з ___» (25 грудня):",o:["двадцять п’ятим грудня","двадцять п’ятим груднем","двадцять п’ятого грудня","двадцять п’ятим грудню"]},
+ {t:"mc",q:"«День святого Миколая відзначаємо ___» (6 грудня):",o:["шостого грудня","шостого грудень","шосте грудня","у шостому грудні"]},
+ {t:"mc",q:"«До ___ приготуйте дванадцять страв» (24 грудня):",o:["двадцять четвертого грудня","двадцяти четвертого грудня","двадцять четвертого груднем","двадцять четвертому грудня"]},
+ {t:"word",q:"Водохреще — ___ січня (6, словом).",a:["шостого"]},
+ {t:"mc",q:"«Ми зустрінемо Різдво в ___ році» (2026):",o:["дві тисячі двадцять шостому","двох тисяч двадцять шостому","двох тисячах двадцяти шостому","дві тисячі двадцять шостим"]},
+ {t:"mc",q:"«Місто Київ заснував князь Кий у ___ році» (482):",o:["чотириста вісімдесят другому","чотирьохсот вісімдесят другому","чотирьохстах вісімдесяти другому","чотириста вісімдесят другого"]}]}
+];
+
+const $=s=>document.querySelector(s);
+const KEY="rizdvo-chyslivnyk-v1";
+let S={done:{},name:""};
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&r.done)S=r}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const starStr=n=>"★".repeat(n)+"☆".repeat(3-n);
+const ndone=()=>Object.keys(S.done).length;
+
+function renderMap(){
+ $("#map").innerHTML=SEC.map((sc,si)=>{
+  const ids=ST.map((x,i)=>x.s===si?i:-1).filter(i=>i>=0);
+  const k=ids.filter(i=>S.done[i]).length;
+  return `<section class="sec" style="--c1:${sc.c[0]};--c2:${sc.c[1]}"><div class="sech"><h2>${sc.n}</h2><span>${k} з ${ids.length} станцій ${k===ids.length?"· "+sc.bonus[0]+" сюрприз отримано":""}</span></div><div class="garland" aria-hidden="true"></div><div class="tree">`+
+  ids.map(i=>{const x=ST[i],d=S.done[i];return `<button class="ball${d?" done":""}" data-i="${i}" style="--c1:${sc.c[0]};--c2:${sc.c[1]}" aria-label="Станція ${i+1}: ${esc(x.a)}, ${esc(x.w)}${d?", пройдено":""}"><span class="orb">${d?x.g[0]+"<i>✓</i>":i+1}</span><span class="au">${x.a}</span><span class="wk">${x.w}</span><span class="stars">${d?starStr(d):""}</span></button>`}).join("")+`</div></section>`}).join("");
+}
+function renderSack(){
+ const n=ndone();$("#fill").style.width=(n/ST.length*100)+"%";$("#cnt").textContent=n+" / "+ST.length;
+ $("#gifts").innerHTML=ST.map((x,i)=>S.done[i]?`<span title="${esc(x.g[1])}">${x.g[0]}</span>`:"").join("");
+ const stars=Object.values(S.done).reduce((a,b)=>a+b,0);
+ let msg;
+ if(!n)msg="Вітаю, юний мовознавцю! Обирай будь-яку кульку на ялинці знань — за кожну пройдену станцію я покладу тобі подарунок.";
+ else if(n<ST.length)msg=`Чудово${S.name?", <b>"+esc(S.name)+"</b>":""}! У мішечку вже <b>${n}</b> ${n%10===1&&n!==11?"подарунок":(n%10>=2&&n%10<=4&&(n<10||n>20))?"подарунки":"подарунків"}. Лишилося ${ST.length-n} — я чекаю!`;
+ else msg=`Ти пройшов(-ла) усі ${ST.length} станцій і зібрав(-ла) <b>${stars}</b> зірок! Твій диплом чекає внизу.`;
+ $("#bubble").innerHTML=msg;
+ renderDip(stars);
+}
+function renderDip(stars){
+ const n=ndone(),all=n===ST.length;
+ $("#dip").innerHTML=`<h2>Диплом знавця числівника</h2>`+(all?`<p>Святий Миколай урочисто засвідчує, що</p><div class="who">${esc(S.name||"Юний мовознавець")}</div><p>успішно пройшов(-ла) Різдвяну мандрівку країною Числівника: ${ST.length} станцій — розряди, відмінювання, узгодження з іменниками, час і дати — і здобув(-ла) <b>${stars} з ${ST.length*3}</b> зірок.</p><div class="gg">${ST.map(x=>x.g[0]).join(" ")}</div><p>Христос рождається! Славімо Його!</p>`:`<p class="lock">Диплом відкриється, коли всі ${ST.length} подарунків будуть у мішечку. Зараз: <b>${n}</b> з ${ST.length}.</p><div class="gg">${ST.map((x,i)=>S.done[i]?x.g[0]:"🎁").join(" ")}</div>`)+
+ `<div class="row">${all?`<button class="btn" id="cp">Скопіювати результат</button>`:""}<button class="btn alt" id="rs">Почати мандрівку заново</button></div><p id="cpm" style="min-height:1.2em;margin:.5em 0 0;font-size:14px"></p>`;
+ const cp=$("#cp");if(cp)cp.onclick=()=>{const t=`${S.name||"Учень/учениця"} — Різдвяна мандрівка з української мови (тема «Числівник»): ${ST.length}/${ST.length} станцій, ${stars}/${ST.length*3} зірок.`;navigator.clipboard.writeText(t).then(()=>$("#cpm").textContent="Скопійовано! Можна надіслати вчителеві.",()=>$("#cpm").textContent=t)};
+ $("#rs").onclick=()=>{const m=$("#cpm");if(m.dataset.c){S={done:{},name:S.name};save();renderAll();window.scrollTo({top:0,behavior:"smooth"})}else{m.dataset.c=1;m.textContent="Натисни ще раз, щоб стерти всі подарунки й почати спочатку."}};
+}
+function renderAll(){renderMap();renderSack()}
+
+// ---------- станція
+let cur=null;
+function openSt(i){
+ const x=ST[i],sc=SEC[x.s];cur={i,k:0,miss:0};
+ const pan=$("#pan");pan.style.setProperty("--c1",sc.c[0]);pan.style.setProperty("--c2",sc.c[1]);
+ pan.innerHTML=`<div class="ph"><small>Станція ${i+1} з ${ST.length} · ${sc.n}</small><h3 id="pt">${x.w}</h3><div class="au">${x.a}</div><button class="x" id="xx" aria-label="Закрити">×</button></div>
+ <div class="pb"><div class="theory"><h4>🕯️ Пригадаймо</h4>${x.th}<div class="tl">📌 <b>Запам’ятай.</b> ${x.tl.replace(/^<b>Теорія літератури\.<\/b>\s*/,"")}</div></div>
+ <div class="steps" id="steps"></div><div id="task"></div></div>`;
+ $("#xx").onclick=closeSt;$("#ov").classList.add("on");document.body.style.overflow="hidden";$("#ov").scrollTop=0;
+ renderTask();setTimeout(()=>$("#xx").focus(),30);
+}
+function closeSt(){$("#ov").classList.remove("on");document.body.style.overflow="";if(cur){const b=document.querySelector(`.ball[data-i="${cur.i}"]`);if(b)b.focus()}cur=null}
+function steps(){const n=ST[cur.i].q.length;$("#steps").innerHTML=`Завдання ${cur.k+1} з ${n} `+Array.from({length:n},(_,j)=>`<span class="dot ${j<cur.k?"ok":j===cur.k?"cur":""}"></span>`).join("")}
+function fb(ok,html){const f=$("#fb");f.className="fb on "+(ok?"g":"b");f.innerHTML=html}
+function nextBtn(){const n=ST[cur.i].q.length;$("#act").innerHTML=`<button class="btn" id="nx">${cur.k+1<n?"Наступне завдання →":"Отримати подарунок 🎁"}</button>`;$("#nx").onclick=()=>{cur.k++;cur.k<n?renderTask():finish()};$("#nx").focus()}
+const praise=["Чудово!","Влучно!","Молодець!","Блискуче!","Так тримати!","Правильно!"];
+const oops=["Майже! Спробуй ще раз.","Ой, не те. Перечитай «Пригадаймо» й спробуй знову.","Святий Миколай вірить у тебе — ще одна спроба!"];
+const pr=a=>a[Math.floor(Math.random()*a.length)];
+
+function renderTask(){
+ steps();const t=ST[cur.i].q[cur.k],box=$("#task");let wrongHere=false;
+ const miss=()=>{if(!wrongHere){cur.miss++;wrongHere=true}};
+ const done=extra=>{fb(true,"✅ <b>"+pr(praise)+"</b>"+(t.e?" "+t.e:"")+(extra||""));nextBtn()};
+ if(t.t==="mc"){
+  const o=shuf(t.o.map((v,j)=>({v,j})));
+  box.innerHTML=`<p class="q">${t.q}</p><div class="opts">${o.map(z=>`<button class="opt" data-j="${z.j}">${z.v}</button>`).join("")}</div><div class="fb" id="fb" role="status"></div><div class="act" id="act"></div>`;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(b.disabled)return;if(b.dataset.j==="0"){b.classList.add("good");box.querySelectorAll(".opt").forEach(z=>z.disabled=true);done()}else{b.classList.remove("wrong");void b.offsetWidth;b.classList.add("wrong");b.disabled=true;miss();fb(false,"❄️ "+pr(oops))}});
+ }else if(t.t==="tf"){
+  box.innerHTML=`<p class="q">${t.q}</p><div class="tf">${t.s.map((z,j)=>`<div class="tfr" data-j="${j}"><span>${z[0]}</span><div class="tfb"><button data-v="1">Правда</button><button data-v="0">Міф</button></div></div>`).join("")}</div><div class="fb" id="fb" role="status"></div><div class="act" id="act"><button class="btn" id="ck">Перевірити</button></div>`;
+  const pick={};box.querySelectorAll(".tfr").forEach(r=>r.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(r.classList.contains("good"))return;r.querySelectorAll("button").forEach(z=>z.classList.remove("on"));b.classList.add("on");pick[r.dataset.j]=+b.dataset.v;r.classList.remove("wrong")}));
+  $("#ck").onclick=()=>{if(Object.keys(pick).length<t.s.length){fb(false,"Познач кожне твердження: «Правда» чи «Міф».");return}let bad=0;box.querySelectorAll(".tfr").forEach(r=>{const j=r.dataset.j;if(pick[j]===t.s[j][1])r.classList.add("good");else{bad++;r.classList.remove("wrong");void r.offsetWidth;r.classList.add("wrong");delete pick[j];r.querySelectorAll("button").forEach(z=>z.classList.remove("on"))}});if(bad){miss();fb(false,`❄️ Помилок: ${bad}. Виправ виділені твердження.`)}else done()};
+ }else if(t.t==="match"){
+  const L=t.p.map((z,j)=>({v:z[0],j})),R=shuf(t.p.map((z,j)=>({v:z[1],j})));
+  box.innerHTML=`<p class="q">${t.q} <span style="font-weight:400;color:var(--mute);font-size:15px">Натисни ліворуч, потім праворуч.</span></p><div class="mt"><div class="col">${L.map(z=>`<button class="opt" data-s="L" data-j="${z.j}">${z.v}</button>`).join("")}</div><div class="col">${R.map(z=>`<button class="opt" data-s="R" data-j="${z.j}">${z.v}</button>`).join("")}</div></div><div class="fb" id="fb" role="status"></div><div class="act" id="act"></div>`;
+  let sel=null,got=0;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(b.classList.contains("done"))return;
+   if(b.dataset.s==="L"){box.querySelectorAll('[data-s="L"]').forEach(z=>z.classList.remove("pick"));sel=b;b.classList.add("pick");return}
+   if(!sel){fb(false,"Спершу обери елемент у лівому стовпчику.");return}
+   if(sel.dataset.j===b.dataset.j){sel.classList.remove("pick");sel.classList.add("done");b.classList.add("done");sel.disabled=b.disabled=true;sel=null;got++;$("#fb").className="fb";if(got===t.p.length)done()}
+   else{miss();b.classList.remove("wrong");void b.offsetWidth;b.classList.add("wrong");setTimeout(()=>b.classList.remove("wrong"),500);fb(false,"❄️ Ця пара не підходить. Спробуй іншу.")}});
+ }else if(t.t==="order"){
+  let pool=shuf(t.o.map((v,j)=>({v,j})));if(pool.every((z,j)=>z.j===j))pool.reverse();let ans=[];
+  box.innerHTML=`<p class="q">${t.q} <span style="font-weight:400;color:var(--mute);font-size:15px">Натискай у правильному порядку.</span></p><div class="ans" id="ans" aria-label="Твоя послідовність"></div><div class="pool" id="pool"></div><div class="fb" id="fb" role="status"></div><div class="act" id="act"><button class="btn alt" id="rst">Скинути</button></div>`;
+  const draw=()=>{$("#ans").innerHTML=ans.map(z=>`<span class="chip">${z.v}</span>`).join("");$("#pool").innerHTML=pool.map((z,k)=>`<button class="chip" data-k="${k}">${z.v}</button>`).join("");
+   $("#pool").querySelectorAll("button").forEach(b=>b.onclick=()=>{ans.push(pool.splice(+b.dataset.k,1)[0]);draw();if(!pool.length)check()})};
+  const check=()=>{if(ans.every((z,j)=>z.j===j)){$("#act").innerHTML="";done()}else{miss();fb(false,"❄️ Порядок не зовсім той. Натисни «Скинути» і спробуй ще!")}};
+  $("#rst").onclick=()=>{pool=shuf(t.o.map((v,j)=>({v,j})));ans=[];$("#fb").className="fb";draw()};draw();
+ }else if(t.t==="word"){
+  box.innerHTML=`<p class="q">${t.q}</p><form class="word" id="wf"><input id="wi" autocomplete="off" aria-label="Відповідь"><button class="btn">Перевірити</button></form><div class="fb" id="fb" role="status"></div><div class="act" id="act"></div>`;
+  const norm=s=>s.toLowerCase().replace(/[\s\-–—'’ʼ"«».,!]/g,"").replace(/b/g,"б");
+  $("#wf").onsubmit=e=>{e.preventDefault();const v=norm($("#wi").value);if(!v)return;if(t.a.some(a=>norm(a)===v)){$("#wi").disabled=true;$("#wf").querySelector("button").disabled=true;done()}else{miss();fb(false,"❄️ "+pr(oops)+(t.h?" Підказка: "+t.h:""))}};
+  setTimeout(()=>$("#wi").focus(),30);
+ }
+}
+function finish(){
+ const i=cur.i,x=ST[i],stars=cur.miss===0?3:cur.miss===1?2:1,first=!S.done[i];
+ S.done[i]=Math.max(S.done[i]||0,stars);save();
+ const sid=x.s,secDone=ST.every((y,j)=>y.s!==sid||S.done[j]);
+ const secNew=first&&secDone,all=ndone()===ST.length;
+ closeSt();renderAll();
+ $("#gcard").innerHTML=`<h3>${first?"Подарунок від Святого Миколая!":"Станцію пройдено знову!"}</h3><div class="box">${x.g[0]}</div><div class="gname">${x.g[1]}</div><div class="gst" aria-label="${stars} з 3 зірок">${starStr(stars)}</div><p style="margin:.3em 0">${stars===3?"Без жодної помилки — справжній знавець!":stars===2?"Майже бездоганно!":"Подарунок твій! А зірки можна покращити, пройшовши станцію ще раз."}</p>${secNew?`<div class="bonus">${SEC[sid].bonus[0]} ${SEC[sid].bonus[1]}</div>`:""}${all&&first?`<div class="bonus">🎉 Усі ${ST.length} подарунків зібрано! Диплом чекає внизу сторінки.</div>`:""}<div class="row"><button class="btn" id="gok">${all&&first?"До диплома":"До ялинки"}</button></div>`;
+ $("#gift").classList.add("on");confetti();
+ $("#gok").onclick=()=>{$("#gift").classList.remove("on");if(all&&first)$(".diploma").scrollIntoView({behavior:"smooth"});else{const b=document.querySelector(`.ball[data-i="${i}"]`);if(b){b.scrollIntoView({block:"center",behavior:"smooth"});b.focus({preventScroll:true})}}};
+ setTimeout(()=>$("#gok").focus(),40);
+}
+
+// ---------- сніг і конфеті
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cv=$("#snow"),cx=cv.getContext("2d");let fl=[];
+const sz=()=>{cv.width=cv.clientWidth;cv.height=cv.clientHeight;fl=Array.from({length:Math.round(cv.width/9)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*2.6,s:.4+Math.random()*1.1,w:Math.random()*6}))};
+const snowRO=new ResizeObserver(sz);snowRO.observe(cv);
+function snow(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle="rgba(255,255,255,.9)";for(const f of fl){f.y+=f.s;f.w+=.02;f.x+=Math.sin(f.w)*.5;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}if(!rm)requestAnimationFrame(snow)}
+requestAnimationFrame(snow);
+const cf=$("#conf"),cc=cf.getContext("2d");
+function confetti(){if(rm)return;cf.width=innerWidth;cf.height=innerHeight;const cols=["#c8102e","#f5c542","#1f9d55","#ffffff","#2f7fd1"];let p=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*14,vy:-Math.random()*14-3,c:cols[Math.floor(Math.random()*5)],r:Math.random()*6,a:Math.random()*6}));let t=0;
+ (function f(){cc.clearRect(0,0,cf.width,cf.height);for(const q of p){q.vy+=.35;q.x+=q.vx;q.y+=q.vy;q.a+=.2;cc.save();cc.translate(q.x,q.y);cc.rotate(q.a);cc.fillStyle=q.c;cc.fillRect(-4,-2.5,8,5);cc.restore()}if(++t<120)requestAnimationFrame(f);else cc.clearRect(0,0,cf.width,cf.height)})()}
+
+// ---------- події
+$("#map").addEventListener("click",e=>{const b=e.target.closest(".ball");if(b)openSt(+b.dataset.i)});
+$("#ov").addEventListener("click",e=>{if(e.target.id==="ov")closeSt()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#gift").classList.contains("on"))$("#gok").click();else if(cur)closeSt()}});
+const nm=$("#nm");nm.value=S.name||"";nm.addEventListener("input",()=>{S.name=nm.value.trim();save();renderSack()});
+renderAll();
+}
+</script>
+</body>
+</html>
